@@ -10,11 +10,6 @@ inference-service/**/__pycache__/
 
 ## Storage (generated at runtime)
 storage/
-backend/storage/
-
-## Logs
-*.log
-**/*.log
 
 ## IDE
 .vscode/
