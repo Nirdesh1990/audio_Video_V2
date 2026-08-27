@@ -1,0 +1,26 @@
+## Java / Maven
+backend/target/
+*.class
+
+## Python
+inference-service/venv/
+inference-service/__pycache__/
+inference-service/**/__pycache__/
+*.pyc
+
+## Storage (generated at runtime)
+storage/
+backend/storage/
+
+## Logs
+*.log
+**/*.log
+
+## IDE
+.vscode/
+.idea/
+*.iml
+
+## OS
+.DS_Store
+Thumbs.db

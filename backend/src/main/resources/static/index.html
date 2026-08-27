@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Music Video Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <h1>AI Music Video Generator</h1>
+    <p class="notice">
+      AI-generated video. Lip-sync quality depends on audio quality,
+      character image quality and the selected inference model.
+    </p>
+
+    <form id="jobForm" class="job-form">
+      <label>
+        Upload Song (required)
+        <input type="file" id="audioInput" name="audio" accept="audio/*" required />
+      </label>
+
+      <label>
+        Character Image (optional)
+        <input type="file" id="imageInput" name="image" accept="image/*" />
+      </label>
+
+      <label>
+        Character Prompt (optional)
+        <textarea id="promptInput" name="prompt" rows="2"
+          placeholder="e.g. female pop singer, studio portrait, front-facing"></textarea>
+      </label>
+
+      <label>
+        Visual Style
+        <select id="styleInput" name="style">
+          <option value="cinematic">Cinematic</option>
+          <option value="studio">Studio</option>
+          <option value="concert">Concert</option>
+          <option value="abstract">Abstract</option>
+        </select>
+      </label>
+
+      <label>
+        Resolution
+        <select id="resolutionInput" name="resolution">
+          <option value="480p">480p</option>
+          <option value="720p" selected>720p</option>
+          <option value="1080p">1080p</option>
+        </select>
+      </label>
+
+      <button type="submit" id="generateBtn">GENERATE VIDEO</button>
+    </form>
+
+    <section class="progress-section" id="progressSection" hidden>
+      <div class="progress-container" role="progressbar"
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+        <span class="progress-label" id="progressLabel">0%</span>
+      </div>
+      <p id="stageLabel" class="stage-label">Waiting to start...</p>
+      <p id="errorLabel" class="error-label" hidden></p>
+    </section>
+
+    <section class="video-section" id="videoSection" hidden>
+      <video id="videoPlayer" controls></video>
+      <a id="downloadBtn" class="download-btn" href="#" download hidden>
+        ⬇ DOWNLOAD VIDEO
+      </a>
+    </section>
+
+    <section class="history-section">
+      <h2>Job History</h2>
+      <button id="refreshHistoryBtn" type="button">Refresh</button>
+      <ul id="historyList"></ul>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

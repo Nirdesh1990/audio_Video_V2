@@ -1,0 +1,14 @@
+package com.aivideo.app.model;
+
+public enum JobStatus {
+    PENDING,
+    VALIDATING_AUDIO,
+    ANALYZING_AUDIO,
+    GENERATING_CHARACTER,
+    GENERATING_LIPSYNC,
+    COMPOSING_VIDEO,
+    VALIDATING_OUTPUT,
+    COMPLETE,
+    WARNING,
+    FAILED
+}

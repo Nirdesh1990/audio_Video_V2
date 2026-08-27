@@ -1,0 +1,43 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: audio-to-visual-music-video
+  datasource:
+    url: jdbc:h2:mem:lipsyncdb;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 105MB
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+app:
+  storage-path: ./storage/jobs
+  inference-service-url: http://localhost:8000
+  # Audio is never trimmed - the source song is kept in full for the final video.
+  duration-tolerance-seconds: 0.5
+  lipsync:
+    provider: SIMPLE
+    confidence-threshold: 0.75
+  character:
+    provider: LOCAL
+  audio:
+    vocal-separation-enabled: false
+  video:
+    default-resolution: 720p
+    fps: 25
+
+logging:
+  level:
+    com.aivideo.app: INFO
